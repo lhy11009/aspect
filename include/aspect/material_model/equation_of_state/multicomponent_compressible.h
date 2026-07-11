@@ -155,6 +155,17 @@ namespace aspect
            * This variable is read from the parameter file through a parameter called 'Enable phase transitions'.
            */
           bool enable_phase_transitions;
+
+          // todo_density
+          /**
+           * Limit pressure to some fraction of the adiabatic pressure in density calculation
+           */
+          double limit_pressure_fraction_for_density;
+
+          /**
+           * Limit temperature to some fraction of the adiabatic pressure in density calculation
+           */
+          double limit_temperature_fraction_for_density;
       };
     }
   }

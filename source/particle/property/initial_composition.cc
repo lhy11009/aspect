@@ -111,7 +111,72 @@ namespace aspect
                 local_index++;
               }
           }
+        if (remap_composition)
+          {
+            for (auto &particle : particles)
+              {
+                const Point<dim> &position = particle.get_location();
+
+                const int from_component = static_cast<int>(std::round(from_composition_function.value(position)));
+                const int to_component = static_cast<int>(std::round(to_composition_function.value(position)));
+
+                if (from_component < 0)
+                  continue;
+
+                AssertThrow(from_component <= static_cast<int>(this->n_compositional_fields()),
+                            ExcMessage("You have requested the from_composition > n_compositional_fields"));
+
+                AssertThrow(to_component >= 0 && to_component <= static_cast<int>(this->n_compositional_fields()),
+                            ExcMessage("You have requested the to_composition not in range of [0, n_compositional_fields]"));
+
+                bool is_from_component = false;
+                if (from_component < static_cast<int>(this->n_compositional_fields()))
+                  {
+                    is_from_component = (particle.get_properties()[this->data_position + from_component] > 0.5);
+                  }
+                else
+                  {
+                    // In case this is the background composition, see if the sum of
+                    // all chemical compsoition is smaller than a threshold
+                    double sum = 0.0;
+
+                    for (unsigned int j = 0; j < this->n_compositional_fields(); ++j)
+                      sum += particle.get_properties()[this->data_position + j];
+
+                    is_from_component = (sum < 0.5);
+                  }
+
+                if (is_from_component)
+                  {
+                    if (from_component < static_cast<int>(this->n_compositional_fields()))
+                      {
+                        particle.get_properties()[this->data_position + from_component] = 0.0;
+                      }
+                    else
+                      {
+                        // In case it's from the background composition, set every component
+                        // other than the to_composition to 0.0
+                        for (unsigned int j = 0; j < this->n_compositional_fields(); ++j)
+                          if (static_cast<int>(j)!= to_component)
+                            particle.get_properties()[this->data_position + j] = 0.0;
+                      }
+
+                    if (to_component < static_cast<int>(this->n_compositional_fields()))
+                      {
+                        particle.get_properties()[this->data_position + to_component] = 1.0;
+                      }
+                    else
+                      {
+                        // In case it's to the background composition, set every component
+                        // to 0.0
+                        for (unsigned int j = 0; j < this->n_compositional_fields(); ++j)
+                          particle.get_properties()[this->data_position + j] = 0.0;
+                      }
+                  }
+              }
+          }
       }
+
 
       template<int dim>
       void InitialComposition<dim>::declare_parameters(ParameterHandler &prm)
@@ -124,6 +189,23 @@ namespace aspect
                             "A list that determines which compositional fields to "
                             "track on this particle manager. The default value 'all' means "
                             "every composition field is tracked on every particle manager." );
+          prm.declare_entry("Remap composition",
+                            "false",
+                            Patterns::Bool(),
+                            "Whether to remap particle compositions during particle property updates.");
+
+          prm.enter_subsection("From composition function");
+          {
+            Functions::ParsedFunction<dim>::declare_parameters(prm, 1);
+          }
+          prm.leave_subsection();
+
+          prm.enter_subsection("To composition function");
+          {
+            Functions::ParsedFunction<dim>::declare_parameters(prm, 1);
+          }
+          prm.leave_subsection();
+
         }
         prm.leave_subsection();
       }
@@ -149,6 +231,27 @@ namespace aspect
                 {
                   selected_compositional_field_indices.push_back(this->introspection().compositional_index_for_name(selected_field));
                 }
+            }
+          remap_composition = prm.get_bool("Remap composition");
+
+          prm.enter_subsection("From composition function");
+          {
+            from_composition_function.parse_parameters(prm);
+          }
+          prm.leave_subsection();
+
+          prm.enter_subsection("To composition function");
+          {
+            to_composition_function.parse_parameters(prm);
+          }
+          prm.leave_subsection();
+          if (remap_composition)
+            {
+              AssertThrow(selected_compositional_field_indices.size() == this->n_compositional_fields(),
+                          ExcMessage("Remap composition requires all compositional fields in their original order."));
+              for (unsigned int i=0; i<selected_compositional_field_indices.size(); ++i)
+                AssertThrow(selected_compositional_field_indices[i] == i,
+                            ExcMessage("Remap composition requires all compositional fields in their original order."));
             }
         }
         prm.leave_subsection();

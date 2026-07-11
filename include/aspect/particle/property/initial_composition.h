@@ -18,6 +18,8 @@
 #include <aspect/particle/property/interface.h>
 #include <aspect/simulator_access.h>
 
+#include <deal.II/base/parsed_function.h>
+
 namespace aspect
 {
   namespace Particle
@@ -110,6 +112,22 @@ namespace aspect
            * A vector for storing the global indices of each property tracked by a given particle manager.
            */
           std::vector<unsigned int> selected_compositional_field_indices;
+
+          /**
+          * Whether to remap particle compositions during particle property updates.
+          */
+          bool remap_composition;
+
+          /**
+           * Function specifying the composition to be replaced.
+           */
+          Functions::ParsedFunction<dim> from_composition_function;
+
+          /**
+           * Function specifying the replacement composition.
+           */
+          Functions::ParsedFunction<dim> to_composition_function;
+
       };
     }
   }
