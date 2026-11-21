@@ -1,0 +1,154 @@
+
+Number of active cells: 1 (on 1 levels)
+Number of degrees of freedom: 58 (18+4+9+9+9+9)
+
+*** Timestep 0:  t=0 years, dt=0 years
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0/0/0 // 0/0/0
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00000
+
+*** Timestep 1:  t=1 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.1/0.1/0.1 // 0.05/0.05/0.05
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00001
+
+*** Timestep 2:  t=2 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.2/0.2/0.2 // 0.1/0.1/0.1
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00002
+
+*** Timestep 3:  t=3 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.3/0.3/0.3 // 0.15/0.15/0.15
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00003
+
+*** Timestep 4:  t=4 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.4/0.4/0.4 // 0.2/0.2/0.2
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00004
+
+*** Timestep 5:  t=5 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.5/0.5/0.5 // 0.25/0.25/0.25
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00005
+
+*** Timestep 6:  t=6 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.6/0.6/0.6 // 0.3/0.3/0.3
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00006
+
+*** Timestep 7:  t=7 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.7/0.7/0.7 // 0.35/0.35/0.35
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00007
+
+*** Timestep 8:  t=8 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.8/0.8/0.8 // 0.4/0.4/0.4
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00008
+
+*** Timestep 9:  t=9 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.9/0.9/0.9 // 0.45/0.45/0.45
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00009
+
+*** Timestep 10:  t=10 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.5/0.5/0.5
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00010
+
+*** Timestep 11:  t=11 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.55/0.55/0.55
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00011
+
+*** Timestep 12:  t=12 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.6/0.6/0.6
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00012
+
+*** Timestep 13:  t=13 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.65/0.65/0.65
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00013
+
+*** Timestep 14:  t=14 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.7/0.7/0.7
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00014
+
+*** Timestep 15:  t=15 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.75/0.75/0.75
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00015
+
+*** Timestep 16:  t=16 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.8/0.8/0.8
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00016
+
+*** Timestep 17:  t=17 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.85/0.85/0.85
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00017
+
+*** Timestep 18:  t=18 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.9/0.9/0.9
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00018
+
+*** Timestep 19:  t=19 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 0.95/0.95/0.95
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00019
+
+*** Timestep 20:  t=20 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 1/1/1 // 1/1/1
+     Writing graphical output:  output-visco_plastic_reaction_rates_overshoot/solution/solution-00020
+
+Termination requested by criterion: end time
+
+
+
