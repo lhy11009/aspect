@@ -1,0 +1,14 @@
+# Verify that constant-rate kinetics advance progress only where G_B-G_A < 0.
+include $ASPECT_SOURCE_DIR/tests/visco_plastic_reaction_rates_clapeyron.prm
+
+set End time = 1
+
+subsection Material model
+  subsection Visco Plastic
+    subsection Reaction chain
+      subsection Constant reaction rate
+        set Gibbs free energy sign = negative
+      end
+    end
+  end
+end

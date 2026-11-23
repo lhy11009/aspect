@@ -1,0 +1,21 @@
+
+Number of active cells: 1 (on 1 levels)
+Number of degrees of freedom: 40 (18+4+9+9)
+
+*** Timestep 0:  t=0 years, dt=0 years
+
+   Postprocessing:
+     Compositions min/max/mass: 0/0/0
+     Writing graphical output:  output-visco_plastic_reaction_rates_clapeyron_gibbs_sign/solution/solution-00000
+
+*** Timestep 1:  t=1 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0/0.11/5.084e+10
+     Writing graphical output:  output-visco_plastic_reaction_rates_clapeyron_gibbs_sign/solution/solution-00001
+
+Termination requested by criterion: end time
+
+
+
