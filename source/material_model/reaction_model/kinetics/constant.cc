@@ -33,7 +33,7 @@ namespace aspect
       double ConstantReactionRate<dim>::
       net_forward_reaction_rate(const double,
                                 const double,
-                                const double,
+                                const double delta_forward_gibbs_energy,
                                 const double cumulative_forward_reaction_progress,
                                 const double tolerance_in_reaction_progress,
                                 const unsigned int reaction_index) const
@@ -43,7 +43,11 @@ namespace aspect
         if (cumulative_forward_reaction_progress >= 1.0 - tolerance_in_reaction_progress)
           return 0.0;
 
-        return reaction_rates[reaction_index];
+        const GibbsSign sign = gibbs_signs[reaction_index];
+        const bool rate_is_active = sign == GibbsSign::any
+                                    || (sign == GibbsSign::positive && delta_forward_gibbs_energy > 0.0)
+                                    || (sign == GibbsSign::negative && delta_forward_gibbs_energy < 0.0);
+        return rate_is_active ? reaction_rates[reaction_index] : 0.0;
       }
 
       template <int dim>
@@ -56,6 +60,14 @@ namespace aspect
                             Patterns::List(Patterns::Double(), 1, Patterns::List::max_int_value, ","),
                             "Constant net forward reaction rates, one comma-separated entry per reaction assigned to this model. "
                             "Units: 1/s, independent of the global 'Use years instead of seconds' parameter.");
+          prm.declare_entry("Gibbs free energy sign",
+                            "any",
+                            Patterns::List(Patterns::Selection("any|positive|negative"), 1),
+                            "Sign of the Gibbs free-energy difference G_B-G_A for which the configured rate is applied. "
+                            "With 'any', apply the rate for all Gibbs free-energy differences. "
+                            "With 'positive' or 'negative', apply the rate only for strictly positive or negative values, respectively, "
+                            "and return zero otherwise. Supply one setting for all reactions assigned to this model "
+                            "or one comma-separated setting per reaction.");
         }
         prm.leave_subsection();
       }
@@ -71,6 +83,23 @@ namespace aspect
                       ExcMessage("The 'Constant reaction rate/Reaction rates' parameter must have exactly " +
                                  std::to_string(n_reactions) + " comma-separated entries, matching the number of "
                                  "reactions assigned to this kinetics model."));
+
+          const auto sign_names = Utilities::split_string_list(prm.get("Gibbs free energy sign"), ',');
+          AssertThrow(sign_names.size() == 1 || sign_names.size() == n_reactions,
+                      ExcMessage("The 'Constant reaction rate/Gibbs free energy sign' parameter must have one entry "
+                                 "or one comma-separated entry per reaction assigned to this kinetics model."));
+
+          gibbs_signs.resize(n_reactions);
+          for (unsigned int reaction = 0; reaction < n_reactions; ++reaction)
+            {
+              const std::string &name = sign_names[sign_names.size() == 1 ? 0 : reaction];
+              if (name == "positive")
+                gibbs_signs[reaction] = GibbsSign::positive;
+              else if (name == "negative")
+                gibbs_signs[reaction] = GibbsSign::negative;
+              else
+                gibbs_signs[reaction] = GibbsSign::any;
+            }
         }
         prm.leave_subsection();
       }

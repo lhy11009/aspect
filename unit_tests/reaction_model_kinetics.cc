@@ -46,6 +46,65 @@ TEST_CASE("Constant Reaction Rate Kinetics")
   CHECK(kinetics.net_forward_reaction_rate(2000.0, 2.0e9, 3000.0, 0.91, tolerance_in_reaction_progress, 1) == Approx(0.0));
 }
 
+TEST_CASE("Constant Reaction Rate Gibbs Sign Filter")
+{
+  using namespace aspect::MaterialModel::ReactionModel;
+
+  ConstantReactionRate<2> kinetics;
+  dealii::ParameterHandler prm;
+  kinetics.declare_parameters(prm);
+
+  prm.enter_subsection("Constant reaction rate");
+  prm.set("Reaction rates", "1.25, -2.5, 3.75");
+  const auto set_signs = [&prm](const std::string &signs)
+  {
+    prm.set("Gibbs free energy sign", signs);
+  };
+  const auto check_rates = [&kinetics](const unsigned int reaction,
+                                       const double negative,
+                                       const double zero,
+                                       const double positive)
+  {
+    CHECK(kinetics.net_forward_reaction_rate(1000, 1e9, -1, 0.5, 0.1, reaction) == Approx(negative));
+    CHECK(kinetics.net_forward_reaction_rate(1000, 1e9, 0, 0.5, 0.1, reaction) == Approx(zero));
+    CHECK(kinetics.net_forward_reaction_rate(1000, 1e9, 1, 0.5, 0.1, reaction) == Approx(positive));
+  };
+
+  SECTION("Default applies at all Gibbs energy differences")
+  {
+    prm.leave_subsection();
+    kinetics.parse_parameters(prm, 3);
+    check_rates(0, 1.25, 1.25, 1.25);
+  }
+
+  SECTION("A single setting applies to every reaction")
+  {
+    set_signs("negative");
+    prm.leave_subsection();
+    kinetics.parse_parameters(prm, 3);
+    check_rates(0, 1.25, 0, 0);
+    check_rates(1, -2.5, 0, 0);
+    check_rates(2, 3.75, 0, 0);
+  }
+
+  SECTION("Reactions can have different settings")
+  {
+    set_signs("any, positive, negative");
+    prm.leave_subsection();
+    kinetics.parse_parameters(prm, 3);
+    check_rates(0, 1.25, 1.25, 1.25);
+    check_rates(1, 0, 0, -2.5);
+    check_rates(2, 3.75, 0, 0);
+  }
+
+  SECTION("A partial list is rejected")
+  {
+    set_signs("any, positive");
+    prm.leave_subsection();
+    CHECK_THROWS_AS(kinetics.parse_parameters(prm, 3), dealii::ExceptionBase);
+  }
+}
+
 TEST_CASE("Eutectoid Decomposition Kinetics")
 {
   using namespace aspect::MaterialModel::ReactionModel;

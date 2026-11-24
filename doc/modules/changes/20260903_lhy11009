@@ -1,4 +1,6 @@
 Added: A new ``Constant reaction rate`` kinetics plugin returns
 user-specified net forward reaction rates for testing reaction chains.
+The rate can be restricted to positive or negative Gibbs free-energy
+differences separately for each reaction.
 <br>
 (Haoyuan Li, 2026/09/03)

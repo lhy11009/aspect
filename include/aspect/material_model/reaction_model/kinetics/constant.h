@@ -32,7 +32,8 @@ namespace aspect
       /**
        * A trivial kinetics model that returns a user-specified constant
        * reaction rate in 1/s, independent of the global output time unit.
-       * This model is intended for testing reaction chains.
+       * The rate can be restricted to a specified sign of the Gibbs free-energy
+       * difference. This model is intended for testing reaction chains.
        */
       template <int dim>
       class ConstantReactionRate : public Cahn1956Interface<dim>
@@ -54,6 +55,15 @@ namespace aspect
            * The user-provided constant reaction rates in 1/s.
            */
           std::vector<double> reaction_rates;
+
+          enum class GibbsSign
+          {
+            any,
+            positive,
+            negative
+          };
+
+          std::vector<GibbsSign> gibbs_signs;
       };
     }
   }
