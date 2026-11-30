@@ -8,8 +8,8 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Skipping ve_stress_yy composition solve because RHS is zero.
    Skipping ve_stress_xy composition solve because RHS is zero.
    Rebuilding Stokes preconditioner...
-   Solving Stokes system (AMG)... 2+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.6585e-16, 0, 0, 0, 1
+   Solving Stokes system (AMG)... 3+0 iterations.
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.57111e-16, 0, 0, 0, 1
       Relative nonlinear residual (total system) after nonlinear iteration 1: 1
 
    Solving temperature system... 0 iterations.
@@ -18,8 +18,8 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Skipping ve_stress_xy composition solve because RHS is zero.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.6585e-16, 0, 0, 0, 1.48278e-12
-      Relative nonlinear residual (total system) after nonlinear iteration 2: 1.48278e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.57111e-16, 0, 0, 0, 2.132e-12
+      Relative nonlinear residual (total system) after nonlinear iteration 2: 2.132e-12
 
 
    Postprocessing:
@@ -33,7 +33,7 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 0 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.49523e-16, 0.0014985, 0.0014985, 5.75639e-15, 2.9249e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.40542e-16, 0.0014985, 0.0014985, 5.94137e-15, 3.30045e-12
       Relative nonlinear residual (total system) after nonlinear iteration 1: 0.0014985
 
    Solving temperature system... 0 iterations.
@@ -42,8 +42,8 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 0 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.49523e-16, 7.39505e-19, 3.36766e-19, 5.75639e-15, 2.9249e-12
-      Relative nonlinear residual (total system) after nonlinear iteration 2: 2.9249e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.40542e-16, 6.05597e-19, 3.03607e-19, 5.94137e-15, 3.30045e-12
+      Relative nonlinear residual (total system) after nonlinear iteration 2: 3.30045e-12
 
 
    Postprocessing:
@@ -57,7 +57,7 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 1 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.90324e-16, 0.000496851, 0.000496851, 2.48425e-07, 4.36989e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.52286e-16, 0.000496851, 0.000496851, 2.48425e-07, 4.62844e-12
       Relative nonlinear residual (total system) after nonlinear iteration 1: 0.000496851
 
    Solving temperature system... 0 iterations.
@@ -66,8 +66,8 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 0 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.90324e-16, 3.30797e-19, 3.72269e-19, 1.13507e-12, 4.36989e-12
-      Relative nonlinear residual (total system) after nonlinear iteration 2: 4.36989e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.52286e-16, 3.978e-19, 4.93653e-19, 1.13508e-12, 4.62844e-12
+      Relative nonlinear residual (total system) after nonlinear iteration 2: 4.62844e-12
 
 
    Postprocessing:
@@ -81,7 +81,7 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 1 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.90324e-16, 0.000440365, 0.000440365, 3.29999e-07, 5.88062e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.52286e-16, 0.000440365, 0.000440365, 3.29999e-07, 6.07495e-12
       Relative nonlinear residual (total system) after nonlinear iteration 1: 0.000440365
 
    Solving temperature system... 0 iterations.
@@ -90,8 +90,8 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 0 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.90324e-16, 4.10215e-19, 5.25036e-19, 1.50777e-12, 5.88062e-12
-      Relative nonlinear residual (total system) after nonlinear iteration 2: 5.88062e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.52286e-16, 5.1807e-19, 4.01023e-19, 1.5078e-12, 6.07495e-12
+      Relative nonlinear residual (total system) after nonlinear iteration 2: 6.07495e-12
 
 
    Postprocessing:
@@ -105,7 +105,7 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 1 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.90324e-16, 0.000356335, 0.000356335, 3.97155e-07, 7.5814e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.52286e-16, 0.000356335, 0.000356335, 3.97155e-07, 7.73435e-12
       Relative nonlinear residual (total system) after nonlinear iteration 1: 0.000356335
 
    Solving temperature system... 0 iterations.
@@ -114,8 +114,8 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 0 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.90324e-16, 5.41154e-19, 5.25798e-19, 1.81463e-12, 7.5814e-12
-      Relative nonlinear residual (total system) after nonlinear iteration 2: 7.5814e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.52286e-16, 5.802e-19, 5.64676e-19, 1.81462e-12, 7.73435e-12
+      Relative nonlinear residual (total system) after nonlinear iteration 2: 7.73435e-12
 
 
    Postprocessing:
@@ -129,7 +129,7 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 1 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.90324e-16, 0.000290974, 0.000290974, 4.50942e-07, 9.6299e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.52286e-16, 0.000290974, 0.000290974, 4.50942e-07, 9.75378e-12
       Relative nonlinear residual (total system) after nonlinear iteration 1: 0.000290974
 
    Solving temperature system... 0 iterations.
@@ -138,8 +138,8 @@ Number of degrees of freedom: 2,676 (578+81+289+576+576+576)
    Solving ve_stress_xy system ... 0 iterations.
    Rebuilding Stokes preconditioner...
    Solving Stokes system (AMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.90324e-16, 5.82269e-19, 6.01818e-19, 2.06037e-12, 9.6299e-12
-      Relative nonlinear residual (total system) after nonlinear iteration 2: 9.6299e-12
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.52286e-16, 5.57602e-19, 5.08648e-19, 2.06038e-12, 9.75378e-12
+      Relative nonlinear residual (total system) after nonlinear iteration 2: 9.75378e-12
 
 
    Postprocessing:

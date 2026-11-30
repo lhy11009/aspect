@@ -38,6 +38,30 @@ namespace aspect
     namespace
     {
       /**
+       * Older external World Builder checkouts can report version 1.2.0
+       * without providing the maximum-topography query used by this plugin.
+       * Detect the API rather than relying on the version string alone.
+       */
+      template <typename World>
+      auto
+      maximum_topography_if_supported (const World &world, int)
+      -> decltype(world.maximum_topography())
+      {
+        return world.maximum_topography();
+      }
+
+      template <typename World>
+      double
+      maximum_topography_if_supported (const World &, long)
+      {
+        AssertThrow(false,
+                    ExcMessage("The World Builder initial topography model requires "
+                               "WorldBuilder::World::maximum_topography(). Update the "
+                               "external World Builder checkout or use the bundled version."));
+        return 0.0;
+      }
+
+      /**
        * Return the radius of the undeformed reference surface for supported
        * spherical geometry models.
        */
@@ -75,7 +99,7 @@ namespace aspect
       CitationInfo::add("GWB");
       world_builder = this->get_world_builder_pointer();
 
-      maximum_topography = world_builder->maximum_topography();
+      maximum_topography = maximum_topography_if_supported(*world_builder, 0);
     }
 
 

@@ -8,7 +8,7 @@ Number of degrees of freedom: 15,044 (3,362+441+441+3,600+3,600+3,600)
    Skipping ve_stress_yy composition solve because RHS is zero.
    Skipping ve_stress_xy composition solve because RHS is zero.
    Solving Stokes system (GMG)... 53+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 8.01554e-17, 0, 0, 0, 1
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.06986e-16, 0, 0, 0, 1
       Relative nonlinear residual (total system) after nonlinear iteration 1: 1
 
    Solving temperature system... 0 iterations.
@@ -16,8 +16,8 @@ Number of degrees of freedom: 15,044 (3,362+441+441+3,600+3,600+3,600)
    Skipping ve_stress_yy composition solve because RHS is zero.
    Skipping ve_stress_xy composition solve because RHS is zero.
    Solving Stokes system (GMG)... 0+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 8.01554e-17, 0, 0, 0, 7.61713e-08
-      Relative nonlinear residual (total system) after nonlinear iteration 2: 7.61713e-08
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.06986e-16, 0, 0, 0, 7.53917e-08
+      Relative nonlinear residual (total system) after nonlinear iteration 2: 7.53917e-08
 
 
    Postprocessing:
@@ -31,8 +31,8 @@ Number of degrees of freedom: 15,044 (3,362+441+441+3,600+3,600+3,600)
    Solving ve_stress_yy system ... 1 iterations.
    Solving ve_stress_xy system ... 1 iterations.
    Solving Stokes system (GMG)... 1+0 iterations.
-      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.2079e-16, 4.0555e-09, 4.02703e-09, 1.02854e-08, 1.16089e-07
-      Relative nonlinear residual (total system) after nonlinear iteration 1: 1.16089e-07
+      Relative nonlinear residuals (temperature, compositional fields, Stokes system): 1.17084e-16, 4.06908e-09, 4.02819e-09, 1.02634e-08, 1.152e-07
+      Relative nonlinear residual (total system) after nonlinear iteration 1: 1.152e-07
 
 
    Postprocessing:
