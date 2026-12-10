@@ -1,0 +1,12 @@
+# Scale both first-order rate constants by 1e4.
+include @SOURCE_DIR@/visco_plastic_reaction_rates_arkode_interface_controlled_growth.prm
+
+subsection Material model
+  subsection Visco Plastic
+    subsection Reaction chain
+      subsection Interface controlled growth
+        set Kinetic prefactors = 3.2576059319061270e-07|9.9095070684381039e-08
+      end
+    end
+  end
+end

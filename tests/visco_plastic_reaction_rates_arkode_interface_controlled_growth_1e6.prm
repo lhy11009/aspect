@@ -1,0 +1,13 @@
+# EXPECT FAILURE: an ARKode trial stage exceeds the reaction progress bounds.
+# Scale both first-order rate constants by 1e6.
+include @SOURCE_DIR@/visco_plastic_reaction_rates_arkode_interface_controlled_growth.prm
+
+subsection Material model
+  subsection Visco Plastic
+    subsection Reaction chain
+      subsection Interface controlled growth
+        set Kinetic prefactors = 3.2576059319061268e-05|9.9095070684381036e-06
+      end
+    end
+  end
+end

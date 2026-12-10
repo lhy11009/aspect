@@ -1,0 +1,28 @@
+
+Number of active cells: 1 (on 1 levels)
+Number of degrees of freedom: 58 (18+4+9+9+9+9)
+
+*** Timestep 0:  t=0 years, dt=0 years
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0/0/0 // 0/0/0
+
+*** Timestep 1:  t=1 years, dt=1 years
+   Solving composition reactions...
+[ARKODE ERROR]  ARKODE
+  At t = 3.15633e+07, the right-hand side routine failed in an unrecoverable manner.
+
+
+
+Exception 'ExcMessage("'reaction_progress_values[" + std::to_string(i) + "]' = " + std::to_string(progress_value) + " is too far outside the physical range [0, 1] (allowed excursion is " + std::to_string(tolerance_in_reaction_progress) + ").")' on rank 0 on processing:
+
+An error occurred in file <reaction_chain.cc> in function
+(line in output replaced by default.sh script)
+The violated condition was:
+    progress_value > -tolerance_in_reaction_progress && progress_value < 1.0 + tolerance_in_reaction_progress
+Additional information:
+    'reaction_progress_values[0]' = 20.000000 is too far outside the
+    physical range [0, 1] (allowed excursion is 0.500000).
+
+Stacktrace:
+(rest of the output replaced by default.sh script)
