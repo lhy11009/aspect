@@ -646,6 +646,13 @@ namespace aspect
                            "fixed number of steps given by the `Reaction time step' and "
                            "`Reaction time steps per advection step' parameters. ");
 
+        prm.declare_entry ("Use adaptive ARKode startup", "false",
+                           Patterns::Bool(),
+                           "Let ARKode estimate its initial internal step size without imposing "
+                           "an ASPECT minimum step size. This can help when reaction timescales "
+                           "are much shorter than the advection timestep. This parameter only "
+                           "applies to the ARKode reaction solver.");
+
         prm.declare_entry ("Reaction solver relative tolerance", "1e-6",
                            Patterns::Double (0.),
                            "The relative solver tolerance used in the ARKode reaction solver. "
@@ -1713,6 +1720,7 @@ namespace aspect
       {
         reaction_solver_type                   = ReactionSolverType::parse(prm.get("Reaction solver type"));
         ARKode_relative_tolerance              = prm.get_double("Reaction solver relative tolerance");
+        ARKode_use_adaptive_startup            = prm.get_bool("Use adaptive ARKode startup");
         reaction_time_step       = prm.get_double("Reaction time step");
         AssertThrow (reaction_time_step > 0,
                      ExcMessage("Reaction time step must be greater than 0."));

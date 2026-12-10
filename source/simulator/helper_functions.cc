@@ -1788,6 +1788,16 @@ namespace aspect
     data.output_period = time_step;
     data.minimum_step_size = 1.e-6 * time_step;
 
+    if (parameters.ARKode_use_adaptive_startup)
+      {
+        // The reaction callback does not use the ARKode time. Starting at zero
+        // allows very small internal steps even when the simulation time is large.
+        data.initial_time = 0.0;
+        data.final_time = time_step;
+        data.initial_step_size = 0.0;
+        data.minimum_step_size = 0.0;
+      }
+
     // Both tolerances are added, but the composition might become 0.
     // We therefore set the absolute tolerance to a very small value.
     data.relative_tolerance = parameters.ARKode_relative_tolerance;
