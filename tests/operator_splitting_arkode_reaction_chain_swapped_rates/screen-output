@@ -1,0 +1,133 @@
+
+Number of active cells: 1 (on 1 levels)
+Number of degrees of freedom: 58 (18+4+9+9+9+9)
+
+*** Timestep 0:  t=0 years, dt=0 years
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0/0/0 // 0/0/0
+
+*** Timestep 1:  t=1 years, dt=1 years
+   Solving composition reactions... in 6 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.04877/0.04877/0.04877 // 0.002379/0.002379/0.002379
+
+*** Timestep 2:  t=2 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.09516/0.09516/0.09516 // 0.009056/0.009056/0.009056
+
+*** Timestep 3:  t=3 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.1393/0.1393/0.1393 // 0.0194/0.0194/0.0194
+
+*** Timestep 4:  t=4 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.1813/0.1813/0.1813 // 0.03286/0.03286/0.03286
+
+*** Timestep 5:  t=5 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.2212/0.2212/0.2212 // 0.04893/0.04893/0.04893
+
+*** Timestep 6:  t=6 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.2592/0.2592/0.2592 // 0.06718/0.06718/0.06718
+
+*** Timestep 7:  t=7 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.2953/0.2953/0.2953 // 0.08721/0.08721/0.08721
+
+*** Timestep 8:  t=8 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.3297/0.3297/0.3297 // 0.1087/0.1087/0.1087
+
+*** Timestep 9:  t=9 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.3624/0.3624/0.3624 // 0.1313/0.1313/0.1313
+
+*** Timestep 10:  t=10 years, dt=1 years
+   Solving composition reactions... in 5 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.3935/0.3935/0.3935 // 0.1548/0.1548/0.1548
+
+*** Timestep 11:  t=11 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.4231/0.4231/0.4231 // 0.179/0.179/0.179
+
+*** Timestep 12:  t=12 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.4512/0.4512/0.4512 // 0.2036/0.2036/0.2036
+
+*** Timestep 13:  t=13 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.478/0.478/0.478 // 0.2284/0.2284/0.2284
+
+*** Timestep 14:  t=14 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.5034/0.5034/0.5034 // 0.2534/0.2534/0.2534
+
+*** Timestep 15:  t=15 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.5276/0.5276/0.5276 // 0.2784/0.2784/0.2784
+
+*** Timestep 16:  t=16 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.5507/0.5507/0.5507 // 0.3032/0.3032/0.3032
+
+*** Timestep 17:  t=17 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.5726/0.5726/0.5726 // 0.3279/0.3279/0.3279
+
+*** Timestep 18:  t=18 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.5934/0.5934/0.5934 // 0.3522/0.3522/0.3522
+
+*** Timestep 19:  t=19 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.6133/0.6133/0.6133 // 0.3761/0.3761/0.3761
+
+*** Timestep 20:  t=20 years, dt=1 years
+   Solving composition reactions... in 4 substep(s).
+
+   Postprocessing:
+     Compositions min/max/mass: 0.25/0.25/0.25 // 0.6321/0.6321/0.6321 // 0.3996/0.3996/0.3996
+
+Termination requested by criterion: end time
+
+
+

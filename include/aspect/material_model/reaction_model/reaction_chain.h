@@ -83,6 +83,19 @@ namespace aspect
                                     const double cumulative_forward_reaction_progress,
                                     const unsigned int reaction_index) const;
 
+          /**
+           * Evaluate a reaction using the full vector of clamped cumulative
+           * progresses. If phase fractions are enabled, the forward and
+           * reverse kinetics use the fractions of the parent and product
+           * phases adjacent to this reaction.
+           */
+          double
+          net_forward_reaction_rate(const double temperature,
+                                    const double pressure,
+                                    const double delta_forward_gibbs_energy,
+                                    const std::vector<double> &clamped_cumulative_progress,
+                                    const unsigned int reaction_index) const;
+
           static
           void
           declare_parameters(ParameterHandler &prm);
@@ -101,6 +114,11 @@ namespace aspect
            * Accepts values between [0, 1)
            */
           double tolerance_in_reaction_progress;
+
+          /**
+           * Whether to use adjacent phase fractions in progress-dependent kinetics.
+           */
+          bool use_adjacent_phase_fractions_for_kinetics = false;
       };
     }
   }

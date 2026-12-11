@@ -418,7 +418,7 @@ namespace aspect
 
                   const double rate = reaction_chain.net_forward_reaction_rate(
                                         in.temperature[i], in.pressure[i],
-                                        delta_g, clamped_progress[r], r);
+                                        delta_g, clamped_progress, r);
                   AssertThrow(std::isfinite(rate), ExcMessage("Reaction-chain rates must be finite."));
                   // ReactionRateOutputs stores rates in 1/s. The operator-split
                   // solver integrates them; do not multiply by a timestep here

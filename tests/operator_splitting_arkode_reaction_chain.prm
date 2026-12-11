@@ -1,0 +1,10 @@
+# Sequential A -> B -> C with rate constants 0.1 and 0.05 per year.
+include @SOURCE_DIR@/visco_plastic_reaction_rates_arkode_interface_controlled_growth.prm
+
+subsection Material model
+  subsection Visco Plastic
+    subsection Reaction chain
+      set Use adjacent phase fractions for kinetics = true
+    end
+  end
+end
