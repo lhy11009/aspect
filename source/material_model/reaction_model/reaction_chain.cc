@@ -164,6 +164,41 @@ namespace aspect
 
 
       template <int dim>
+      double
+      ReactionChain<dim>::net_forward_reaction_rate(const double temperature,
+                                                    const double pressure,
+                                                    const double delta_forward_gibbs_energy,
+                                                    const std::vector<double> &clamped_cumulative_progress,
+                                                    const unsigned int reaction_index) const
+      {
+        AssertDimension(clamped_cumulative_progress.size(), reactions.size());
+        AssertIndexRange(reaction_index, reactions.size());
+
+        double progress = clamped_cumulative_progress[reaction_index];
+        if (use_adjacent_phase_fractions_for_kinetics)
+          {
+            // The kinetics use 1 - progress for a forward reaction and
+            // progress for a reverse reaction. Supply the fraction of the
+            // phase being consumed in each direction.
+            if (delta_forward_gibbs_energy < 0.0)
+              {
+                const double previous_progress = reaction_index == 0 ? 1.0 : clamped_cumulative_progress[reaction_index - 1];
+                progress = 1.0 - (previous_progress - progress);
+              }
+            else
+              {
+                const double next_progress = reaction_index + 1 == reactions.size() ? 0.0 : clamped_cumulative_progress[reaction_index + 1];
+                progress -= next_progress;
+              }
+          }
+
+        return net_forward_reaction_rate(temperature, pressure, delta_forward_gibbs_energy,
+                                         progress, reaction_index);
+      }
+
+
+
+      template <int dim>
       void
       ReactionChain<dim>::declare_parameters(ParameterHandler &prm)
       {
@@ -180,6 +215,15 @@ namespace aspect
                             Patterns::Double(0.0),
                             "Allowed excursion before a reaction progress value outside [0, 1] is considered unphysical.");
 
+          prm.declare_entry("Use adjacent phase fractions for kinetics",
+                            "false",
+                            Patterns::Bool(),
+                            "For progress-dependent kinetics, use the fraction of the phase consumed by each reaction. "
+                            "A forward reaction uses the previous cumulative progress minus its own, with a previous progress "
+                            "of one for the first reaction. A reverse reaction uses its own cumulative progress minus the next, "
+                            "with a next progress of zero for the last reaction. When disabled, kinetics use each reaction's "
+                            "own cumulative progress as before.");
+
           // One subsection per registered kinetics model (not per reaction).
           ReactionModelPluginList<dim>::declare_parameters(prm);
         }
@@ -195,6 +239,7 @@ namespace aspect
         prm.enter_subsection("Reaction chain");
         {
           tolerance_in_reaction_progress = prm.get_double("Tolerance in reaction progress");
+          use_adjacent_phase_fractions_for_kinetics = prm.get_bool("Use adjacent phase fractions for kinetics");
 
           AssertThrow(tolerance_in_reaction_progress >= 0.0 && tolerance_in_reaction_progress < 1.0,
                       ExcMessage("The 'Tolerance in reaction progress' must be between [0, 1), "

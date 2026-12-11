@@ -536,6 +536,44 @@ TEST_CASE("Reaction Chain Kinetic Models Parsing")
     CHECK(reaction_chain.net_forward_reaction_rate(1000.0, 1e9, 0.0, 0.95, 0) == Approx(1.25));
   }
 
+  SECTION("Kinetics can use the consumed phase fraction")
+  {
+    dealii::ParameterHandler prm;
+    ReactionChain<2>::declare_parameters(prm);
+    prm.enter_subsection("Reaction chain");
+    prm.set("Kinetic models", "Interface controlled growth|Interface controlled growth");
+    prm.enter_subsection("Interface controlled growth");
+    prm.set("Kinetic prefactors", "1|2");
+    prm.set("Activation enthalpies", "0|0");
+    prm.set("Activation volumes", "0|0");
+    prm.leave_subsection();
+    prm.leave_subsection();
+
+    const double temperature = 1000.0;
+    const double gibbs_magnitude = 10000.0;
+    const double rate_factor = temperature * (1.0 - std::exp(-gibbs_magnitude / (aspect::constants::gas_constant * temperature)));
+    const std::vector<double> progress = {0.6, 0.2};
+
+    ReactionChain<2> chain;
+    chain.parse_parameters(prm);
+    CHECK(chain.net_forward_reaction_rate(temperature, 0.0, -gibbs_magnitude, progress, 1) == Approx(2.0 * rate_factor * 0.8));
+    CHECK(chain.net_forward_reaction_rate(temperature, 0.0, gibbs_magnitude, progress, 0) == Approx(-rate_factor * 0.6));
+
+    prm.enter_subsection("Reaction chain");
+    prm.set("Use adjacent phase fractions for kinetics", "true");
+    prm.leave_subsection();
+    chain.parse_parameters(prm);
+
+    CHECK(chain.net_forward_reaction_rate(temperature, 0.0, -gibbs_magnitude, progress, 0) == Approx(rate_factor * 0.4));
+    CHECK(chain.net_forward_reaction_rate(temperature, 0.0, -gibbs_magnitude, progress, 1) == Approx(2.0 * rate_factor * 0.4));
+    CHECK(chain.net_forward_reaction_rate(temperature, 0.0, gibbs_magnitude, progress, 0) == Approx(-rate_factor * 0.4));
+    CHECK(chain.net_forward_reaction_rate(temperature, 0.0, gibbs_magnitude, progress, 1) == Approx(-2.0 * rate_factor * 0.2));
+
+    const std::vector<double> no_intermediate_phase = {0.2, 0.2};
+    CHECK(chain.net_forward_reaction_rate(temperature, 0.0, -gibbs_magnitude, no_intermediate_phase, 1) == 0.0);
+    CHECK(chain.net_forward_reaction_rate(temperature, 0.0, gibbs_magnitude, no_intermediate_phase, 0) == 0.0);
+  }
+
   SECTION("Parsing throws on invalid 'Tolerance in reaction progress'")
   {
     SECTION("Tolerance >= 1.0 throws")
